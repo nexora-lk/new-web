@@ -1,36 +1,65 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Nextora
 
-## Getting Started
+Marketing website for Nextora — **Software · Cloud · AI**. A pixel-faithful,
+production build of the reference design (`IT Startup Website Design/`), rebuilt
+as a modern, statically-rendered Next.js app.
 
-First, run the development server:
+## Stack
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- **Next.js 16** (App Router, Turbopack) + **React 19**
+- **TypeScript** (strict)
+- **Tailwind CSS v4** with brand design tokens
+- **shadcn/ui** primitives (Button, Input, Textarea, Label, Select, Card, Badge) on **Radix UI**
+- **GSAP** + **ScrollTrigger** (`@gsap/react`) for scroll-reveal animations
+- Self-hosted **Sora** (display) + **Manrope** (body) via `next/font`
+- Optimized imagery via `next/image`
+
+Every route is prerendered as static HTML/SSG for fast loads.
+
+## Brand tokens
+
+Sourced from the colour plate and defined in `app/globals.css`:
+
+| Token           | Hex       | Usage                    |
+| --------------- | --------- | ------------------------ |
+| `charcoal`      | `#3d3d3d` | Headings, dark bands     |
+| `brand`         | `#1FA5F7` | Primary CTAs, links      |
+| `brand-bright`  | `#3ebaff` | Accents on dark          |
+| `surface-alt`   | `#eef4f8` | Section backgrounds      |
+| `muted`         | `#6B7280` | Body copy                |
+| white           | `#ffffff` | Base surface             |
+
+## Structure
+
+```
+app/                     # Routes (App Router)
+  layout.tsx             # Root layout: fonts, header, footer, metadata
+  page.tsx               # Home
+  services/ · about/ · contact/ · blog/
+  blog/[slug]/           # Article detail (generateStaticParams)
+  work/[slug]/           # Case-study detail (generateStaticParams)
+  not-found.tsx
+components/
+  layout/                # site-header, site-footer, announcement-bar
+  sections/              # Page section blocks (home/*, shared/*)
+  shared/                # eyebrow, image-frame, cta-band, icons
+  animation/reveal.tsx   # GSAP ScrollTrigger reveal wrapper
+  ui/                    # shadcn/ui primitives
+  contact-form.tsx       # Interactive form (client)
+lib/
+  data.ts                # All site content (services, articles, cases…)
+  types.ts               # Content types
+  utils.ts               # cn()
+public/brand/            # Logo + mark assets
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Getting started
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm install
+npm run dev          # http://localhost:3000
+npm run build && npm start
+npm run lint
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Accessibility & motion: reveal animations respect `prefers-reduced-motion`.

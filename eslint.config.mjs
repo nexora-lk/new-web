@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Reference design source — not part of the app.
+    "IT Startup Website Design/**",
   ]),
 ]);
 
